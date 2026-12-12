@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thông tin đăng ký</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="box">
+    <h2 th:text="${form.id == null ? 'THÊM ĐĂNG KÝ' : 'CẬP NHẬT ĐĂNG KÝ'}"></h2>
+
+    <p class="err" th:if="${error}" th:text="${error}"></p>
+
+    <form th:action="@{/registrations/save}" th:object="${form}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <div class="field-group">
+            <label for="studentName">Tên sinh viên</label>
+            <input id="studentName" th:field="*{studentName}" required maxlength="100">
+            <span class="field-error" th:if="${#fields.hasErrors('studentName')}" th:errors="*{studentName}"></span>
+        </div>
+
+        <div class="field-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" th:field="*{email}" required maxlength="100">
+            <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+        </div>
+
+        <div class="field-group">
+            <label for="phone">Số điện thoại</label>
+            <input id="phone" th:field="*{phone}" maxlength="20">
+            <span class="field-error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span>
+        </div>
+
+        <div class="field-group">
+            <label for="registerDate">Ngày đăng ký</label>
+            <input id="registerDate" type="date" th:field="*{registerDate}" required>
+            <span class="field-error" th:if="${#fields.hasErrors('registerDate')}" th:errors="*{registerDate}"></span>
+        </div>
+
+        <div class="field-group">
+            <label for="workshopId">Workshop</label>
+            <select id="workshopId" name="workshopId" required>
+                <option value="">-- Chọn Workshop --</option>
+                <option th:each="w : ${workshops}"
+                        th:value="${w.id}"
+                        th:text="${w.title}"
+                        th:selected="${form.workshop != null and form.workshop.id == w.id}"></option>
+            </select>
+            <span class="field-error" th:if="${workshopError}" th:text="${workshopError}"></span>
+        </div>
+
+        <label class="checkbox-label">
+            <input type="checkbox" th:field="*{paid}">
+            <span>Đã thanh toán</span>
+        </label>
+
+        <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Lưu</button>
+            <a class="btn btn-secondary" th:href="@{/registrations}">Quay lại</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

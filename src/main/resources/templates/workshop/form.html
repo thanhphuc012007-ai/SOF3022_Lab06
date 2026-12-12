@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thông tin Workshop</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="box">
+    <h2 th:text="${form.id == null ? 'THÊM WORKSHOP' : 'CẬP NHẬT WORKSHOP'}"></h2>
+
+    <p class="err" th:if="${error}" th:text="${error}"></p>
+
+    <form th:action="@{/workshops/save}" th:object="${form}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <div class="field-group">
+            <label for="title">Tiêu đề</label>
+            <input id="title" th:field="*{title}" required maxlength="150">
+            <span class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></span>
+        </div>
+
+        <div class="field-group">
+            <label for="topic">Chủ đề</label>
+            <input id="topic" th:field="*{topic}" required maxlength="100">
+            <span class="field-error" th:if="${#fields.hasErrors('topic')}" th:errors="*{topic}"></span>
+        </div>
+
+        <div class="field-group">
+            <label for="fee">Học phí</label>
+            <input id="fee" type="number" min="0" step="any" th:field="*{fee}" required>
+            <span class="field-error" th:if="${#fields.hasErrors('fee')}" th:errors="*{fee}"></span>
+        </div>
+
+        <div class="field-group">
+            <label for="startDate">Ngày tổ chức</label>
+            <input id="startDate" type="date" th:field="*{startDate}" required>
+            <span class="field-error" th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}"></span>
+        </div>
+
+        <div class="field-group">
+            <label for="capacity">Số lượng chỗ</label>
+            <input id="capacity" type="number" min="1" th:field="*{capacity}" required>
+            <span class="field-error" th:if="${#fields.hasErrors('capacity')}" th:errors="*{capacity}"></span>
+        </div>
+
+        <label class="checkbox-label">
+            <input type="checkbox" th:field="*{active}">
+            <span>Đang mở đăng ký</span>
+        </label>
+
+        <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Lưu</button>
+            <a class="btn btn-secondary" th:href="@{/workshops}">Quay lại</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

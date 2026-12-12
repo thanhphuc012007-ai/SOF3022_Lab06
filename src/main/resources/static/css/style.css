@@ -1,0 +1,189 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 35px;
+    background: #f5f6fa;
+    color: #222;
+}
+
+.wrap {
+    max-width: 1200px;
+    margin: auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 6px;
+}
+
+.box {
+    max-width: 650px;
+    margin: auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 6px;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+.toolbar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.sort-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 12px 0;
+}
+
+.btn,
+button {
+    display: inline-block;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 4px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.2;
+}
+
+.btn-primary,
+.primary {
+    background: #1769aa;
+    color: #fff;
+}
+
+.btn-secondary {
+    background: #e2e8f0;
+    color: #222;
+}
+
+.btn-danger,
+.danger {
+    background: #c62828;
+    color: #fff;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+}
+
+th,
+td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background: #edf2f7;
+}
+
+.actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.inline-form {
+    display: inline;
+    margin: 0;
+}
+
+.field-group {
+    margin-top: 12px;
+}
+
+.field-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.field-group input,
+.field-group select {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.checkbox-label input {
+    width: auto;
+    margin: 0;
+}
+
+.sort-form select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.msg {
+    padding: 10px 12px;
+    background: #e8f5e9;
+    color: #176b2c;
+    border-radius: 4px;
+}
+
+.err {
+    padding: 10px 12px;
+    background: #ffebee;
+    color: #b71c1c;
+    border-radius: 4px;
+}
+
+.field-error {
+    display: block;
+    color: #b71c1c;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.pager {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.pager a {
+    padding: 8px 12px;
+    background: #eee;
+    color: #222;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.pager strong {
+    padding: 8px 12px;
+    background: #1769aa;
+    color: #fff;
+    border-radius: 4px;
+}

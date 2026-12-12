@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý đăng ký</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="wrap">
+    <h2>QUẢN LÝ ĐĂNG KÝ WORKSHOP</h2>
+
+    <div class="toolbar">
+        <a class="btn btn-primary" th:href="@{/registrations/new}">+ Thêm đăng ký</a>
+        <a class="btn btn-primary" th:href="@{/workshops}">Quản lý Workshop</a>
+    </div>
+
+    <p class="msg" th:if="${message}" th:text="${message}"></p>
+    <p class="err" th:if="${error}" th:text="${error}"></p>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Sinh viên</th>
+            <th>Email</th>
+            <th>Điện thoại</th>
+            <th>Ngày đăng ký</th>
+            <th>Thanh toán</th>
+            <th>Workshop</th>
+            <th>Thao tác</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="r : ${registrations}">
+            <td th:text="${r.id}"></td>
+            <td th:text="${r.studentName}"></td>
+            <td th:text="${r.email}"></td>
+            <td th:text="${r.phone}"></td>
+            <td th:text="${r.registerDate}"></td>
+            <td th:text="${r.paid == true ? 'Đã thanh toán' : 'Chưa thanh toán'}"></td>
+            <td th:text="${r.workshop != null ? r.workshop.title : ''}"></td>
+            <td>
+                <div class="actions">
+                    <a class="btn btn-secondary" th:href="@{/registrations/edit/{id}(id=${r.id})}">Sửa</a>
+                    <form class="inline-form" th:action="@{/registrations/delete/{id}(id=${r.id})}" method="post">
+                        <button class="btn btn-danger" type="submit"
+                                onclick="return confirm('Xóa lượt đăng ký này?')">Xóa</button>
+                    </form>
+                </div>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(registrations)}">
+            <td colspan="8">Chưa có đăng ký.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

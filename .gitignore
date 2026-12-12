@@ -1,0 +1,35 @@
+target/
+HELP.md
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### IDE ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+
+### Build output ###
+build/
+dist/
+nbproject/private/
+nbbuild/
+nbdist/
+
+### OS / logs ###
+.DS_Store
+Thumbs.db
+*.log
+
+### Local data ###
+data/
+uploads/
